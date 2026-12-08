@@ -24,6 +24,30 @@
           "value": "最小值 $8$ 确定了三个等长有向圈在恰好七个连接点实现权平衡时能够达到的最短公共圈长。"
         }
       },
+      "review": {
+        "boundary_cases": "The asymmetric cycle domain begins at three. Base order seven is included in the lower bound. Attainment requires some base order and the witness uses eight.",
+        "correspondence": {
+          "conclusion": "Eight is feasible on some eligible base. Every feasible common length on any eligible base is at least eight.",
+          "correspondence": "The adjacency, signed weights, consecutive label intervals and exactly seven incident base vertices match the frozen source. IsLeast captures both requirements.",
+          "definitions": "Definitions 1.1–1.2 give the weight and DDM labeling. Definitions 1.4–1.5 and equation (1) specify the zero-shift weighted sum, consecutive ornament labels, combined labels and exact attachment count.",
+          "hypotheses": "A finite oriented DDM base with its given consecutive labeling, and three consistently directed, disjoint cycles of common length L ≥ 3, labeled together.",
+          "reviewer": "site-review-pUy14-cY4xHQxcz7NglrLpd-oCbE2IBA-uLfDUE3sLE",
+          "scope": "The original paper poses the general parameter question. This target fixes p = 3 and s = 7, with the minimum supplied by the later formalization.",
+          "source_statement": "arXiv:2611.10196v1, §1.2, Question 1.10 at p = 3 and s = 7."
+        },
+        "dependencies": "Mathlib graph, finite type, interval and order definitions. The submitted target has no TrureTuring import.",
+        "domains": "Natural common length L ≥ 3, a finite base vertex type, and integer labels positive on the stated intervals.",
+        "evidence": {
+          "audit_sha256": "2fd903fd10d56a7079123c14d712fe9c3a854eb9d41136c22f0686d62d88329d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d9f964bb10828536cb198cfa41d8582910cc79262e729d0518ead04a28dd34ff"
+        },
+        "nonvacuity": "The fixed upstream theorem constructs a labeled edgeless base on eight vertices and an attachment of three octagons. The finite witness also checks by direct recomputation.",
+        "preparer": "site-publication-335de171f8b3002445818d53763a4a9d4f92ada5",
+        "reviewer": "site-review-pUy14-cY4xHQxcz7NglrLpd-oCbE2IBA-uLfDUE3sLE",
+        "source_sha256": "bc7d8aca950d31519aeb30cbd4224610014cf71c5f3e1edbc4b6bf2a79dcfcab",
+        "target_digest": "4a43d91c03eb18991b3749487aa4d373a0a533dc3ade2f016fcae864dbe0742e"
+      },
       "source": {
         "authors": [
           "Roza Aceska",
@@ -37,7 +61,7 @@
         "revision": "335de171f8b3002445818d53763a4a9d4f92ada5",
         "sha256": "bc7d8aca950d31519aeb30cbd4224610014cf71c5f3e1edbc4b6bf2a79dcfcab"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4a43d91c03eb18991b3749487aa4d373a0a533dc3ade2f016fcae864dbe0742e"
     }
   }

@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Edgeless bases are allowed. Cardinality below seven cannot supply seven attachment vertices.",
+      "clause": "base-and-labeling",
+      "conclusion": "A base and its labeling witness membership only if the ornament also attaches.",
+      "definitions": "An asymmetric adjacency relation gives an orientation of a simple graph. IsDDMLabeling is bijectivity onto the consecutive interval and equality of vertex weights.",
+      "dependencies": "Mathlib Digraph, Std.Asymm, Fintype and Set.BijOn.",
+      "hypotheses": "The given base labeling itself is DDM, with no connectivity or nontriviality condition.",
+      "nonvacuity": "An edgeless base on Fin 8 with labels 1 through 8 is DDM.",
+      "quantifiers": "Feasibility is existential over finite bases with a specified labeling. The minimum bounds every feasible length, hence every eligible base and labeling.",
+      "scope_and_credit": "Aceska, Lort, Ripperger and Wilcher, arXiv:2611.10196v1, Definitions 1.1–1.2 and 1.5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a vertex with empty neighborhoods both sums vanish. On the empty graph the universal weight condition is vacuous and zero is a valid witness.",
+      "clause": "ddm-weight",
+      "conclusion": "The common-value formulation of IsDDMLabeling therefore agrees with common weight zero. Allowing a common natural value preserves the condition.",
+      "definitions": "The two sums range over the finite vertex type and include exactly the incoming and outgoing neighbors, respectively.",
+      "dependencies": "Mathlib finite sums and integer arithmetic. The condition appears on the base and the joined graph.",
+      "hypotheses": "For positive consecutive bijective labels, the label-weighted sum of vertex weights is zero by cancellation of the two contributions of each arc.",
+      "nonvacuity": "The length-eight constructions have nonzero internal ornament weights and zero joined weights.",
+      "quantifiers": "The weight is defined at each vertex. The DDM condition imposes a common value on all vertices.",
+      "scope_and_credit": "Definitions 1.1–1.2 and the zero-weight observation immediately after Definition 1.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At L=3 the predecessor and successor are distinct. Lengths 0, 1 and 2 are excluded by the simple cycle domain.",
+      "clause": "cycle-components-and-labels",
+      "conclusion": "Each component is one consistently directed L-cycle and all ornament vertices consume the consecutive labels together.",
+      "definitions": "cycles sends (i,j) to (i,j+1) modulo L. The disjoint sum of base and ornament keeps their vertices separate.",
+      "dependencies": "Mathlib Fin, product and Fintype cardinality and integer intervals.",
+      "hypotheses": "Feasibility requires 3 ≤ L. Attaches uses the full interval from n+1 to n+card W, with card W = 3L.",
+      "nonvacuity": "The upper bound uses 24 distinct ornament labels in three cyclic rows of length eight.",
+      "quantifiers": "One common L is used for all three cycles. The single h is existential and bijective across the full product type.",
+      "scope_and_credit": "Question 1.10 with p = 3 and the label interval in Definition 1.5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero weight creates no cross arc because no base label is zero. With L ≥ 3 and injective h, all internal cycle weights here are nonzero.",
+      "clause": "unshifted-join",
+      "conclusion": "The combined graph is oriented and DDM with Sum.elim g h, preserving both specified label functions.",
+      "definitions": "The zero-shift join preserves each part’s adjacency. The signed weight equalities implement precisely the two cross-arc directions.",
+      "dependencies": "Mathlib sum types, finite sums, Digraph and integer absolute value.",
+      "hypotheses": "The base labels are strictly positive. Each nonzero weight magnitude must occur as one of those labels.",
+      "nonvacuity": "The order-eight witness has 24 internal and 24 cross arcs and all joined vertex weights vanish.",
+      "quantifiers": "Each ornament vertex satisfies the admissibility test, and the defining adjacency equations apply to every pair of vertices.",
+      "scope_and_credit": "Definitions 1.4–1.5 at shift zero and equation (1).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Seven attachment vertices require base order at least seven. The bound also excludes L=7 through balance within seven weight-magnitude classes.",
+      "clause": "exact-attachments-and-minimum",
+      "conclusion": "The minimum is eight, with attainment and a universal lower bound.",
+      "definitions": "Attaches counts a filter of all base vertices incident to at least one cross arc of either orientation. IsLeast uses the order on natural numbers.",
+      "dependencies": "The frozen target uses only Mathlib. The independent solution calls the pinned threeCycles_sevenNode_minimum.",
+      "hypotheses": "A length is feasible only with all base, label, directed-cycle, and join conditions above.",
+      "nonvacuity": "TrureTuring provides an explicit length-eight witness with an edgeless order-eight base.",
+      "quantifiers": "Exactly seven distinct base vertices are counted. The first IsLeast conjunct gives an existential witness and the second holds for every feasible L.",
+      "scope_and_credit": "The four paper authors pose the general question. The computed value and its proof for this parameter pair are credited to TrureTuring b89bb4cfce96ac716857dc8d6ff588befbf65ffd.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d9f964bb10828536cb198cfa41d8582910cc79262e729d0518ead04a28dd34ff",
+  "repository": "lean4human/L4H-20261208-183022-B4F6-DDMOGThreeCyclesSevenAttachmentVerticesMinimumLength",
+  "reviewer_operation": "site-review-pUy14-cY4xHQxcz7NglrLpd-oCbE2IBA-uLfDUE3sLE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five anchors cover the DDM base, weight convention, cycle domain and joint labels, zero-shift join, attachment count, and both halves of the minimum. The bilingual frozen entry is consistent with those assumptions. Definitions 1.1–1.2, 1.4–1.5 and equation (1) of arXiv:2611.10196v1 supply the graph semantics for the fixed parameter case of Question 1.10.",
+  "source_digest": "bc7d8aca950d31519aeb30cbd4224610014cf71c5f3e1edbc4b6bf2a79dcfcab",
+  "target_id": "proposition"
+}
