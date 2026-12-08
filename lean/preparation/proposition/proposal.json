@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The base $G$ is a finite oriented simple graph on $n$ vertices with a specified DDM labeling $g$ onto $\\{1,\\ldots,n\\}$. Edgeless bases are allowed.",
+      "id": "base-and-labeling",
+      "lean_fragment": "    ∃ (V : Type) (_ : Fintype V) (G : Digraph V) (g : V → ℤ),\n      Std.Asymm G.Adj ∧ IsDDMLabeling G g ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A DDM labeling is bijective onto the consecutive labels and gives every vertex the same weight, which is zero. The weight of a vertex is its incoming neighbors’ label sum minus its outgoing neighbors’ label sum.",
+      "id": "ddm-weight",
+      "lean_fragment": "  (∑ y, if D.Adj y x then f y else 0) -\n    (∑ y, if D.Adj x y then f y else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The three consistently directed cycles are disjoint from the base. Label their $3L$ vertices by one bijection $h$ onto $\\{n+1,\\ldots,n+3L\\}$.",
+      "id": "cycle-components-and-labels",
+      "lean_fragment": "abbrev SevenNodeThreeCycles.Positions (L : ℕ) := Fin 3 × Fin L",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $w(x)=a>0$, add an arc from $x$ to the base vertex labeled $a$. If $w(x)=-a<0$, add the arc in the reverse direction.",
+      "id": "unshifted-join",
+      "lean_fragment": "    | .inl v, .inr x => weight H h x = -g v\n    | .inr x, .inl v => weight H h x = g v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $8$ is the least feasible length by giving an attachment at $L=8$ on one such base and proving $L\\ge 8$ for every feasible attachment.",
+      "id": "exact-attachments-and-minimum",
+      "lean_fragment": "  IsLeast SevenNodeThreeCycles.feasibleLengths 8",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-335de171f8b3002445818d53763a4a9d4f92ada5",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement expresses feasibility through an unshifted, labeled weighted sum and asks for both an octagon witness and a bound on all feasible lengths.",
+      "credit": "Roza Aceska, McKailyn Lort, Allison Ripperger and Zach Wilcher posed Question 1.10 in arXiv:2611.10196v1. TrureTuring proved this parameter case in threeCycles_sevenNode_minimum.",
+      "motivation": "Find the shortest common length for three equally long directed cycles to form a seven-node ornament.",
+      "statement": "Restrict Question 1.10 to $p=3$ and $s=7$. Call $L\\ge 3$ feasible if three vertex-disjoint directed cycles of common length $L$ form a seven-node ornament on some finite difference distance magic oriented base. Prove that $8$ is the least feasible length by giving an attachment at $L=8$ on one such base and proving $L\\ge 8$ for every feasible attachment.",
+      "title": "Minimum common length of three directed cycles with exactly seven attachment vertices"
+    },
+    "zh": {
+      "contribution": "Lean 以带指定标号的零平移加权和定义可行性，并要求圈长八可达以及所有可行圈长的下界。",
+      "credit": "Roza Aceska、McKailyn Lort、Allison Ripperger 与 Zach Wilcher 在 arXiv:2611.10196v1 提出问题 1.10。TrureTuring 的 threeCycles_sevenNode_minimum 证明了此参数子问。",
+      "motivation": "求三个等长有向圈构成恰有七个连接点的饰图所需的最短公共圈长。",
+      "statement": "考虑问题 1.10 中 $p=3$、$s=7$ 的情形。若三个顶点互不相交、公共圈长为 $L\\ge 3$ 的有向圈能在某个有限差分距离幻定向基图上构成恰有七个连接点的饰图，则称 $L$ 可行。证明最小可行圈长为 $8$。给出一个基图上达到 $L=8$ 的连接，并证明所有可行连接都满足 $L\\ge 8$。",
+      "title": "恰有七个连接点的三个有向圈的最小公共圈长"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-183022-B4F6-DDMOGThreeCyclesSevenAttachmentVerticesMinimumLength",
+  "review_scope": {
+    "boundary_cases": "The asymmetric cycle domain begins at three. Base order seven is included in the lower bound. Attainment requires some base order and the witness uses eight.",
+    "correspondence": {
+      "conclusion": "Eight is feasible on some eligible base. Every feasible common length on any eligible base is at least eight.",
+      "correspondence": "The adjacency, signed weights, consecutive label intervals and exactly seven incident base vertices match the frozen source. IsLeast captures both requirements.",
+      "definitions": "Definitions 1.1–1.2 give the weight and DDM labeling. Definitions 1.4–1.5 and equation (1) specify the zero-shift weighted sum, consecutive ornament labels, combined labels and exact attachment count.",
+      "hypotheses": "A finite oriented DDM base with its given consecutive labeling, and three consistently directed, disjoint cycles of common length L ≥ 3, labeled together.",
+      "reviewer": "site-review-pUy14-cY4xHQxcz7NglrLpd-oCbE2IBA-uLfDUE3sLE",
+      "scope": "The original paper poses the general parameter question. This target fixes p = 3 and s = 7, with the minimum supplied by the later formalization.",
+      "source_statement": "arXiv:2611.10196v1, §1.2, Question 1.10 at p = 3 and s = 7."
+    },
+    "dependencies": "Mathlib graph, finite type, interval and order definitions. The submitted target has no TrureTuring import.",
+    "domains": "Natural common length L ≥ 3, a finite base vertex type, and integer labels positive on the stated intervals.",
+    "nonvacuity": "The fixed upstream theorem constructs a labeled edgeless base on eight vertices and an attachment of three octagons. The finite witness also checks by direct recomputation.",
+    "preparer": "site-publication-335de171f8b3002445818d53763a4a9d4f92ada5",
+    "reviewer": "site-review-pUy14-cY4xHQxcz7NglrLpd-oCbE2IBA-uLfDUE3sLE",
+    "source_sha256": "bc7d8aca950d31519aeb30cbd4224610014cf71c5f3e1edbc4b6bf2a79dcfcab",
+    "target_digest": "4a43d91c03eb18991b3749487aa4d373a0a533dc3ade2f016fcae864dbe0742e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Roza Aceska",
+      "McKailyn Lort",
+      "Allison Ripperger",
+      "Zach Wilcher"
+    ],
+    "locator": "arXiv:2611.10196v1, §1.2, Question 1.10 (p. 4), at p = 3 and s = 7. See §1.1, Definitions 1.1–1.5 and equation (1) (pp. 1–2).",
+    "path": "README.md",
+    "prior_credit": "The paper poses Question 1.10. TrureTuring contributors proved the three-cycle, seven-attachment case in threeCycles_sevenNode_minimum at b89bb4cfce96ac716857dc8d6ff588befbf65ffd. The proof gives a lower bound for all feasible bases and attainment for every labeled oriented DDM base of order eight or nine.",
+    "revision": "335de171f8b3002445818d53763a4a9d4f92ada5",
+    "sha256": "bc7d8aca950d31519aeb30cbd4224610014cf71c5f3e1edbc4b6bf2a79dcfcab"
+  },
+  "source_digest": "bc7d8aca950d31519aeb30cbd4224610014cf71c5f3e1edbc4b6bf2a79dcfcab",
+  "sources": {
+    "README.md": {
+      "sha256": "bc7d8aca950d31519aeb30cbd4224610014cf71c5f3e1edbc4b6bf2a79dcfcab"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.Digraph.Orientation\nimport Mathlib.Algebra.BigOperators.Fin\nimport Mathlib.Data.Int.Interval\nimport Mathlib.Tactic\n\nopen scoped BigOperators\n\nopen Classical in\n/-- Vertex weight is the incoming label sum minus the outgoing label sum. -/\nnoncomputable def SevenNodeThreeCycles.weight {V : Type} [Fintype V]\n    (D : Digraph V) (f : V → ℤ) (x : V) : ℤ :=\n  (∑ y, if D.Adj y x then f y else 0) -\n    (∑ y, if D.Adj x y then f y else 0)\n\n/-- A consecutive bijection with a common vertex weight. For an oriented graph\nthis weight is zero, as noted after Definition 1.2. -/\ndef SevenNodeThreeCycles.IsDDMLabeling {V : Type} [Fintype V]\n    (D : Digraph V) (f : V → ℤ) : Prop :=\n  Set.BijOn f Set.univ (Set.Icc (1 : ℤ) (Fintype.card V : ℤ)) ∧\n    ∃ k : ℕ, ∀ v, weight D f v = (k : ℤ)\n\n/-- The first coordinate identifies one of the three cycles. -/\nabbrev SevenNodeThreeCycles.Positions (L : ℕ) := Fin 3 × Fin L\n\n/-- Each arc points to the cyclic successor within the same component. -/\ndef SevenNodeThreeCycles.cycles (L : ℕ) [NeZero L] : Digraph (Positions L) :=\n  ⟨fun x y => y = (x.1, x.2 + 1)⟩\n\n/-- Definition 1.4 at shift zero. Positive ornament weights send arcs to\nthe corresponding base vertex and negative weights receive arcs from it. -/\nnoncomputable def SevenNodeThreeCycles.weightedJoin {V W : Type} [Fintype W]\n    (G : Digraph V) (g : V → ℤ) (H : Digraph W) (h : W → ℤ) : Digraph (V ⊕ W) where\n  Adj\n    | .inl v, .inl u => G.Adj v u\n    | .inr x, .inr y => H.Adj x y\n    | .inl v, .inr x => weight H h x = -g v\n    | .inr x, .inl v => weight H h x = g v\n\nopen Classical in\n/-- Definition 1.5 with exactly seven distinct base vertices incident to\ncross arcs. The combined labeling preserves both given label functions. -/\ndef SevenNodeThreeCycles.Attaches {V W : Type} [Fintype V] [Fintype W]\n    (G : Digraph V) (g : V → ℤ) (H : Digraph W) (h : W → ℤ) : Prop :=\n  Set.BijOn h Set.univ\n    (Set.Icc ((Fintype.card V : ℤ) + 1) ((Fintype.card V : ℤ) + Fintype.card W)) ∧\n  (∀ x, weight H h x = 0 ∨ ∃ v, |weight H h x| = g v) ∧\n  let joined := weightedJoin G g H h\n  Std.Asymm joined.Adj ∧\n  IsDDMLabeling joined (Sum.elim g h) ∧\n  (Finset.univ.filter fun v => ∃ x,\n    joined.Adj (.inl v) (.inr x) ∨ joined.Adj (.inr x) (.inl v)).card = 7\n\n/-- Feasibility quantifies over all finite oriented bases with a given DDM\nlabeling, and requires one joint labeling of the three cycles. -/\ndef SevenNodeThreeCycles.feasibleLengths : Set ℕ :=\n  {L | ∃ hL : 3 ≤ L, letI : NeZero L := ⟨by omega⟩\n    ∃ (V : Type) (_ : Fintype V) (G : Digraph V) (g : V → ℤ),\n      Std.Asymm G.Adj ∧ IsDDMLabeling G g ∧\n        ∃ h, Attaches G g (cycles L) h}\n\n/-- Common length eight is attained and every feasible length is at least eight. -/\ndef wishpool_target_prop : Prop :=\n  IsLeast SevenNodeThreeCycles.feasibleLengths 8\n",
+    "state": "preparing",
+    "target_digest": "4a43d91c03eb18991b3749487aa4d373a0a533dc3ade2f016fcae864dbe0742e"
+  },
+  "target_id": "proposition"
+}
